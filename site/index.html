@@ -293,8 +293,10 @@
     "kapper day 11 vid": "Standard",
     "Raju Was Our CRM 1": "Standard",
     "Social Media vid 1": "Standard",
-    "AI: Janani Garments": "Standard",
+    "Janani Garments": "Basic",
     "Website Development": "Premium",
+    // Premium (Professional) folder
+    "Miomnia vid 2": "Standard",
     "Happy Dasara": "Premium",
     // Ads
     "Website Ad 1": "Premium",
@@ -305,6 +307,12 @@
   const FEATURED = [
     // "Miomnia vid 2",
   ];
+
+  // Videos shown first inside one tab only (exact titles, in this order).
+  const TAB_FIRST = {
+    Standard: ["Miomnia vid 4", "Real estate video 4", "Lyra Client VT 2", "Miomnia vid 5"],
+    Premium: ["Prodcast Video edit", "Demo compressed under"],
+  };
 
   // Filter tabs. These tabs list every video with that badge (from any folder):
   const TIER_TABS = ["Basic", "Standard", "Premium"];
@@ -377,12 +385,22 @@
   // a video shows in its folder's tab and, for Basic/Standard/Premium, in its badge's tab
   const tabsOf = (v) => {
     const ids = new Set();
-    if (v.category) ids.add(slug(v.category));
+    if (v.category && !TIER_TABS.includes(v.category)) ids.add(slug(v.category)); // tier tabs follow the badge
     const tier = typeof tierOf === "function" ? tierOf(v) : null;
     if (tier && TIER_TABS.includes(tier)) ids.add(slug(tier));
     return [...ids];
   };
-  const visibleList = () => ALL.filter((v) => !activeFilter || tabsOf(v).includes(activeFilter));
+  const firstRank = (v, tabId) => {
+    const entry = Object.entries(TAB_FIRST).find(([label]) => slug(label) === tabId);
+    if (!entry) return 0;
+    const i = entry[1].findIndex((t) => t.trim().toLowerCase() === (v.title || "").toLowerCase());
+    return i < 0 ? 0 : i - 1000;          // listed videos go before everything else
+  };
+  const visibleList = () => ALL
+    .filter((v) => !activeFilter || tabsOf(v).includes(activeFilter))
+    .map((v, i) => ({ v, i, r: firstRank(v, activeFilter) }))
+    .sort((a, b) => a.r - b.r || a.i - b.i)
+    .map((x) => x.v);
 
   /* ---------- contact ---------- */
   function contactLinks(message) {
@@ -678,7 +696,7 @@
       const name = SHOW_CARD_TITLES ? nameOf(v) : "";
       if (name) text.append(el("span", "card-title", name));
       // skip the category line when it only repeats the badge (e.g. "Premium" twice)
-      if (v.category && v.category !== tier) text.append(el("span", "card-cat", v.category));
+      if (v.category && v.category !== tier && !TIER_TABS.includes(v.category)) text.append(el("span", "card-cat", v.category));
       if (text.childElementCount) btn.append(text);
       btn.addEventListener("click", () => openViewer(v));
       const li = el("li");
@@ -721,7 +739,11 @@
     function apply(id, fromClick) {
       activeFilter = id;
       buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(options[i].id === id)));
-      document.querySelectorAll("#reel li").forEach((li) => { li.hidden = id !== "" && !li.dataset.tabs.split(" ").includes(id); });
+      document.querySelectorAll("#reel li").forEach((li, i) => {
+        li.hidden = id !== "" && !li.dataset.tabs.split(" ").includes(id);
+        const r = ALL[i] ? firstRank(ALL[i], id) : 0;
+        li.style.order = r ? String(r) : "";   // grid order: listed videos first in this tab
+      });
       const n = visibleList().length;
       const label = options.find((o) => o.id === id)?.label;
       $("work-count").textContent = id ? `${plural(n, "video")} in ${label}` : plural(n, "video");
@@ -770,7 +792,8 @@
     player.play().catch(() => {});
     $("v-title").textContent = labelOf(v);
     const tier = tierOf(v);
-    $("v-meta").textContent = [v.category, tier && tier !== v.category && `${tier} edit`, fmtTime(v.duration)].filter(Boolean).join(", ");
+    const cat = v.category && !TIER_TABS.includes(v.category) ? v.category : "";
+    $("v-meta").textContent = [cat, tier && tier !== cat && `${tier} edit`, fmtTime(v.duration)].filter(Boolean).join(", ");
     $("v-pos").textContent = `${viewing + 1} / ${viewList.length}`;
     $("v-prev").disabled = $("v-next").disabled = viewList.length < 2;
   }
@@ -842,6 +865,14 @@
         }
       }
       CLOUD = data.cloud;
+      // the same video uploaded in two folders shows once (the first copy is kept)
+      const seen = new Set();
+      data.videos = data.videos.filter((v) => {
+        const key = `${(v.title || "").trim().toLowerCase()}|${v.width}x${v.height}`;
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
       ALL = featuredFirst(data.videos);
       if (!renderHeroReel()) renderShowreel();
       renderGrid();
