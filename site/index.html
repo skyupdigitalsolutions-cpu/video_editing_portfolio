@@ -34,7 +34,7 @@
       <a href="#contact" class="nav-link focus-ring rounded-full px-3.5 py-2 text-muted no-underline hover:text-ink">Contact</a>
       <a href="https://skyupdigitalsolutions.com/" target="_blank" rel="noopener" class="nav-link focus-ring rounded-full px-3.5 py-2 text-muted no-underline hover:text-ink">Main website</a>
     </nav>
-    <a href="#pricing" class="btn btn-primary ml-auto !px-4 !py-2.5 md:ml-2">Get a quote</a>
+    <a href="#contact" class="btn btn-primary ml-auto !px-4 !py-2.5 md:ml-2">Get a quote</a>
   </div>
 </header>
 
@@ -111,7 +111,7 @@
 
       <div id="plans" class="mt-8 grid gap-5 md:grid-cols-3" aria-live="polite"></div>
 
-      <div class="mt-5 grid gap-5 md:grid-cols-[1.4fr_1fr]">
+      <div class="mt-5">
         <div class="glass rounded-2xl px-6 py-5">
           <h3 class="m-0 text-lg font-bold">Good to know</h3>
           <ul class="mb-0 mt-3 grid list-disc gap-2 pl-5 text-muted marker:text-brand">
@@ -119,13 +119,6 @@
             <li>Choose from three packages: Basic, Standard and Premium.</li>
             <li>We agree the brief, scope of work and delivery timeline with you before we start.</li>
           </ul>
-        </div>
-        <div class="glass glass-red flex flex-col justify-between gap-4 rounded-2xl px-6 py-5">
-          <div>
-            <h3 class="m-0 text-lg font-bold text-ink">Ordering more than one video?</h3>
-            <p class="mb-0 mt-2 text-muted">Special discounts are available on bulk orders. Contact us for a custom quote.</p>
-          </div>
-          <a id="quote" class="btn btn-primary self-start" hidden>Ask for a bulk quote</a>
         </div>
       </div>
     </div>
@@ -440,10 +433,6 @@
     if (!links.length && isLocal) {
       actions.append(el("p", "m-0 max-w-[30ch] text-white/60", "Add your email or WhatsApp number in SITE (site/index.html) to show contact buttons here."));
     }
-
-    const quote = $("quote");
-    const q = contactLinks("Hi, I'd like a quote for editing multiple videos.")[0];
-    if (q) { quote.href = q.href; if (q.ext) { quote.target = "_blank"; quote.rel = "noopener"; } quote.hidden = false; }
   }
 
   /* ---------- pricing ---------- */
@@ -468,13 +457,6 @@
       const ul = el("ul");
       p.features.forEach((f) => ul.append(el("li", "", f)));
       body.append(price, forLen, el("p", "plan-includes", p.includes || "What you get"), ul);
-
-      const link = contactLinks(`Hi, I'm interested in the ${p.name} reel editing package.`)[0];
-      const cta = el("a", `btn ${p.featured ? "btn-primary" : "btn-ghost"} mt-auto`, `Choose ${p.name}`);
-      cta.href = link ? link.href : "#contact";
-      if (link?.ext) { cta.target = "_blank"; cta.rel = "noopener"; }
-      const spacer = el("div", "flex-1");
-      body.append(spacer, cta);
 
       card.append(head, body);
       plans.append(card);
