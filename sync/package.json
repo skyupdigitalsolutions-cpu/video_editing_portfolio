@@ -1,0 +1,15 @@
+{
+  "name": "cloudinary-video-list",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Builds site/videos.json from the videos in your Cloudinary portfolio folder",
+  "main": "sync.js",
+  "scripts": {
+    "update": "node sync.js",
+    "sync": "node sync.js"
+  },
+  "dependencies": {
+    "cloudinary": "^2.5.1",
+    "dotenv": "^16.4.5"
+  }
+}

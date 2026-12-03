@@ -1,0 +1,4 @@
+node_modules/
+sync/.env
+sync/service-account.json
+*.json.json

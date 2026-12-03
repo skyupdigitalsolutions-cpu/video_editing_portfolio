@@ -1,0 +1,1014 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Skyup Digital Solutions LLP | Video editing</title>
+<meta name="description" content="Video editing by Skyup Digital Solutions LLP: reels, podcasts, ads, cinematic and AI-assisted videos, with clear per-video pricing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon-64.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:title" content="Skyup Digital Solutions LLP | Video editing">
+<meta property="og:description" content="Reels, podcasts, ads, cinematic and AI-assisted video editing with clear per-video pricing.">
+<meta property="og:image" content="img/skyup-logo.png">
+<meta name="theme-color" content="#05070D">
+</head>
+<body class="m-0 bg-paper font-sans text-base leading-relaxed text-ink antialiased">
+
+<!-- ========== Header ========== -->
+<header class="glass-nav sticky top-0 z-30 pt-[env(safe-area-inset-top)]">
+  <div class="mx-auto flex max-w-page items-center gap-4 px-5 py-3 sm:px-8">
+    <a href="#top" class="focus-ring flex items-center gap-2.5 rounded-lg text-ink no-underline">
+      <img src="img/skyup-mark.png" alt="" width="48" height="37" class="logo-img h-[37px] w-12 object-contain">
+      <span id="brand" class="text-[1.02rem] font-extrabold leading-tight tracking-tight">Skyup Digital Solutions</span>
+    </a>
+    <nav class="ml-auto hidden items-center gap-1 text-[.95rem] font-semibold md:flex" aria-label="Main">
+      <a href="#work" class="nav-link focus-ring rounded-full px-3.5 py-2 text-muted no-underline hover:text-ink">Work</a>
+      <a href="#pricing" class="nav-link focus-ring rounded-full px-3.5 py-2 text-muted no-underline hover:text-ink">Pricing</a>
+      <a href="#contact" class="nav-link focus-ring rounded-full px-3.5 py-2 text-muted no-underline hover:text-ink">Contact</a>
+      <a href="https://skyupdigitalsolutions.com/" target="_blank" rel="noopener" class="nav-link focus-ring rounded-full px-3.5 py-2 text-muted no-underline hover:text-ink">Main website</a>
+    </nav>
+    <a href="#pricing" class="btn btn-primary ml-auto !px-4 !py-2.5 md:ml-2">Get a quote</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ========== Hero ========== -->
+  <section id="hero" class="hero relative isolate overflow-hidden">
+  <div class="hero-glow mx-auto grid max-w-page items-center gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:min-h-[min(calc(100svh-64px),700px)] lg:grid-cols-[0.9fr_1.25fr] lg:gap-14 lg:py-14">
+    <div>
+      <h1 data-anim style="--d:80" class="headline-sheen m-0 max-w-[11ch] text-[clamp(2.2rem,4.2vw,3.9rem)] font-black leading-[1.05] tracking-[-0.03em] text-ink">
+        Edits that stop the scroll.
+      </h1>
+      <p data-anim style="--d:220" class="mb-0 mt-5 max-w-[40ch] text-base text-muted sm:text-lg">
+        Reels, ads, podcasts and brand films, edited to keep your audience watching.
+      </p>
+      <div data-anim style="--d:340" class="mt-8 flex flex-wrap gap-3">
+        <a href="#work" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+          Watch our work
+        </a>
+        <a href="#pricing" class="btn btn-ghost">See pricing</a>
+      </div>
+      <ul data-anim style="--d:460" class="m-0 mt-10 grid max-w-[34rem] list-none grid-cols-1 gap-3 p-0 text-[.95rem] text-muted sm:grid-cols-3">
+        <li class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-brand" aria-hidden="true"></span><span id="from-price">Prices from ₹820</span></li>
+        <li class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-brand" aria-hidden="true"></span>Three packages</li>
+        <li class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-brand" aria-hidden="true"></span>Bulk discounts</li>
+      </ul>
+    </div>
+
+    <div id="showreel-wrap" data-anim="zoom" style="--d:200" class="flex flex-col items-center gap-3 lg:items-stretch" hidden>
+      <div id="showreel" class="reel-frame w-full">
+        <video id="showreel-video" muted loop playsinline autoplay preload="metadata" aria-label="Showreel"></video>
+        <button id="reel-prev" class="reel-arrow reel-arrow-prev" type="button" aria-label="Previous video" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <button id="reel-next" class="reel-arrow reel-arrow-next" type="button" aria-label="Next video" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+        <span id="reel-count" class="reel-count" aria-live="polite" hidden></span>
+        <span id="reel-progress" class="reel-progress" aria-hidden="true"></span>
+        <button id="showreel-sound" class="sound focus-ring" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+          Watch with sound
+        </button>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <!-- ========== Work ========== -->
+  <section id="work" class="mx-auto max-w-page scroll-mt-20 px-5 py-16 sm:px-8 sm:py-20">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <h2 class="m-0 text-[clamp(1.9rem,4vw,2.9rem)] font-black leading-[1.05] tracking-[-0.03em] text-ink">Our work</h2>
+      <p id="work-count" class="m-0 text-muted"></p>
+    </div>
+    <div id="tabs" class="tabs mt-6" role="group" aria-label="Filter videos by type" hidden></div>
+    <ul id="reel" class="reel m-0 mt-8 list-none p-0" aria-label="Videos"></ul>
+    <div id="notice" class="glass mt-8 max-w-[62ch] rounded-2xl px-6 py-5" hidden>
+      <h3 id="notice-title" class="m-0 text-lg font-bold"></h3>
+      <p id="notice-body" class="mb-0 mt-1 text-muted"></p>
+    </div>
+  </section>
+
+  <!-- ========== Pricing ========== -->
+  <section id="pricing" class="band scroll-mt-20 border-t border-line bg-surface" aria-labelledby="pricing-title">
+    <div class="mx-auto max-w-page px-5 py-16 sm:px-8 sm:py-20">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <div class="max-w-[46ch]">
+          <h2 id="pricing-title" class="m-0 text-[clamp(1.9rem,4vw,2.9rem)] font-black leading-[1.05] tracking-[-0.03em] text-ink">Reel editing prices</h2>
+          <p class="mb-0 mt-3 text-lg text-muted">Every price is per video. Choose your reel length to see what each package costs.</p>
+        </div>
+        <div class="length-switch" id="length-switch" role="group" aria-label="Reel length"></div>
+      </div>
+
+      <div id="plans" class="mt-8 grid gap-5 md:grid-cols-3" aria-live="polite"></div>
+
+      <div class="mt-5 grid gap-5 md:grid-cols-[1.4fr_1fr]">
+        <div class="glass rounded-2xl px-6 py-5">
+          <h3 class="m-0 text-lg font-bold">Good to know</h3>
+          <ul class="mb-0 mt-3 grid list-disc gap-2 pl-5 text-muted marker:text-brand">
+            <li>All prices are for a single video.</li>
+            <li>Choose from three packages: Basic, Standard and Premium.</li>
+            <li>We agree the brief, scope of work and delivery timeline with you before we start.</li>
+          </ul>
+        </div>
+        <div class="glass glass-red flex flex-col justify-between gap-4 rounded-2xl px-6 py-5">
+          <div>
+            <h3 class="m-0 text-lg font-bold text-ink">Ordering more than one video?</h3>
+            <p class="mb-0 mt-2 text-muted">Special discounts are available on bulk orders. Contact us for a custom quote.</p>
+          </div>
+          <a id="quote" class="btn btn-primary self-start" hidden>Ask for a bulk quote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Contact ========== -->
+  <section id="contact" class="contact-glow scroll-mt-20 bg-navy text-white">
+    <div class="mx-auto flex max-w-page flex-wrap items-center justify-between gap-8 px-5 py-16 sm:px-8 sm:py-20">
+      <div class="max-w-[40ch]">
+        <h2 class="m-0 text-[clamp(1.9rem,4vw,2.9rem)] font-black leading-[1.05] tracking-[-0.03em]">Have footage? Let’s make it worth watching.</h2>
+        <p class="mb-0 mt-4 text-lg text-white/75">Tell us what you need and we’ll reply with a plan, price and delivery time.</p>
+      </div>
+      <div id="contact-actions" class="flex flex-wrap gap-3"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer pb-[env(safe-area-inset-bottom)]">
+  <div class="mx-auto grid max-w-page gap-12 px-5 pb-10 pt-16 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.35fr_0.75fr_1fr_0.8fr] lg:gap-10">
+
+    <div>
+      <a href="https://skyupdigitalsolutions.com/" target="_blank" rel="noopener" class="foot-brand focus-ring" aria-label="Skyup Digital Solutions website">
+        <img src="img/skyup-mark.png" alt="" width="62" height="48">
+        <span><b>SKYUP</b><small>Digital Solutions</small></span>
+      </a>
+      <p class="mb-0 mt-5 max-w-[42ch] leading-relaxed text-muted">
+        We help brands empower with result-oriented digital marketing, creative branding, and smart automation, turning visibility into real business growth.
+      </p>
+      <ul class="foot-contact m-0 mt-8 grid list-none gap-5 p-0">
+        <li>
+          <span class="foot-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+          <div><b>Visit us</b><span>2nd Floor, No 23, 14A, Dasarahalli Main Rd, E Block, Sahakar Nagar, Byatarayanapura, Bengaluru, Karnataka 560092</span></div>
+        </li>
+        <li>
+          <span class="foot-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></svg></span>
+          <div><b>Call us</b><a href="tel:+918867867775" class="foot-link focus-ring">+91 88678 67775</a></div>
+        </li>
+        <li>
+          <span class="foot-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></span>
+          <div><b>Email us</b><a href="mailto:contact@skyupdigitalsolutions.com" class="foot-link focus-ring">contact@skyupdigitalsolutions.com</a></div>
+        </li>
+      </ul>
+    </div>
+
+    <nav aria-labelledby="foot-quick">
+      <h2 id="foot-quick" class="foot-head">Quick links</h2>
+      <ul class="foot-list">
+          <li><a href="https://skyupdigitalsolutions.com/" target="_blank" rel="noopener" class="foot-link focus-ring">Home</a></li>
+          <li><a href="https://skyupdigitalsolutions.com/about" target="_blank" rel="noopener" class="foot-link focus-ring">About Us</a></li>
+          <li><a href="https://skyupdigitalsolutions.com/service" target="_blank" rel="noopener" class="foot-link focus-ring">Services</a></li>
+          <li><a href="https://skyupdigitalsolutions.com/blogs" target="_blank" rel="noopener" class="foot-link focus-ring">Blogs</a></li>
+          <li><a href="https://skyupdigitalsolutions.com/works" target="_blank" rel="noopener" class="foot-link focus-ring">Works</a></li>
+          <li><a href="https://skyupdigitalsolutions.com/contact" target="_blank" rel="noopener" class="foot-link focus-ring">Contact us</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-labelledby="foot-services">
+      <h2 id="foot-services" class="foot-head">Services</h2>
+      <ul class="foot-list">
+          <li><a href="https://skyupdigitalsolutions.com/service/web-development" target="_blank" rel="noopener" class="foot-link focus-ring">Web Development</a></li>
+          <li><a href="https://skyupdigitalsolutions.com/service/seo" target="_blank" rel="noopener" class="foot-link focus-ring">SEO</a></li>
+          <li><a href="https://skyupdigitalsolutions.com/service/social-media-marketing" target="_blank" rel="noopener" class="foot-link focus-ring">Social Media Marketing</a></li>
+          <li><a href="https://skyupdigitalsolutions.com/service/performance-marketing" target="_blank" rel="noopener" class="foot-link focus-ring">Performance Marketing</a></li>
+          <li><a href="https://skyupdigitalsolutions.com/service/ai-automation" target="_blank" rel="noopener" class="foot-link focus-ring">AI &amp; ML</a></li>
+          <li><a href="https://skyupdigitalsolutions.com/service/cyber-security" target="_blank" rel="noopener" class="foot-link focus-ring">Cyber Security</a></li>
+          <li><a href="https://skyupdigitalsolutions.com/service/custom-software-development" target="_blank" rel="noopener" class="foot-link focus-ring">Custom Software Development</a></li>
+          <li><a href="https://skyupdigitalsolutions.com/service/mobile-app-development" target="_blank" rel="noopener" class="foot-link focus-ring">Mobile App Development</a></li>
+          <li><a href="https://skyupdigitalsolutions.com/service/ui-ux-design" target="_blank" rel="noopener" class="foot-link focus-ring">UI/UX Design</a></li>
+          <li><a href="https://skyupdigitalsolutions.com/service/graphic-design" target="_blank" rel="noopener" class="foot-link focus-ring">Branding</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="foot-head">Follow us</h2>
+      <div class="flex gap-3">
+        <a href="https://www.linkedin.com/company/110886969/" target="_blank" rel="noopener" class="foot-social focus-ring" aria-label="Skyup on LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3.5"/><path d="M8 10.5V16"/><path d="M8 7.6v.1"/><path d="M12 16v-3.2a2.3 2.3 0 0 1 4.6 0V16"/><path d="M12 10.5V16"/></svg></a>
+        <a href="https://www.instagram.com/skyupdigitalsolutions" target="_blank" rel="noopener" class="foot-social focus-ring" aria-label="Skyup on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.4 6.6v.1"/></svg></a>
+        <a href="https://www.facebook.com/profile.php?id=61584820941998" target="_blank" rel="noopener" class="foot-social focus-ring" aria-label="Skyup on Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M13.5 21v-7.5H16l.4-2.8h-2.9V9a1.3 1.3 0 0 1 1.4-1.4h1.6V5.2a14 14 0 0 0-2.3-.2c-2.4 0-3.7 1.4-3.7 3.9v1.8H8v2.8h2.5V21"/></svg></a>
+      </div>
+      <a href="https://skyupdigitalsolutions.com/" target="_blank" rel="noopener" class="foot-site focus-ring">skyupdigitalsolutions.com</a>
+    </div>
+  </div>
+
+  <div class="mx-auto max-w-page px-5 sm:px-8">
+    <div class="flex flex-wrap items-center justify-between gap-4 border-t border-line py-7 text-sm text-muted">
+      <span id="footer-name">© Skyup Digital Solutions LLP. All rights reserved.</span>
+      <div class="flex items-center gap-6">
+        <a href="https://skyupdigitalsolutions.com/terms" target="_blank" rel="noopener" class="foot-link focus-ring">Terms of service</a>
+        <a href="https://skyupdigitalsolutions.com/privacy" target="_blank" rel="noopener" class="foot-link focus-ring">Privacy policy</a>
+        <a href="#top" class="foot-top focus-ring" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ========== Video viewer ========== -->
+<dialog id="viewer" class="viewer" aria-labelledby="v-title">
+  <div class="flex items-start justify-between gap-4 px-5 pb-3 pt-[max(1.25rem,env(safe-area-inset-top))] sm:px-8">
+    <div class="min-w-0">
+      <h2 id="v-title" class="m-0 text-xl font-bold leading-tight sm:text-2xl"></h2>
+      <p id="v-meta" class="m-0 mt-1 text-sm text-white/65"></p>
+    </div>
+    <button class="icon-btn shrink-0" id="v-close" type="button" aria-label="Close video">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="relative grid min-h-0 place-items-center px-3 sm:px-8">
+    <video id="player" class="h-auto w-auto" controls playsinline preload="metadata"></video>
+    <p id="player-msg" class="pointer-events-none absolute inset-0 m-0 grid place-items-center p-6 text-center" hidden>
+      <span class="max-w-[32ch] rounded-xl bg-black/75 px-4 py-3">This video is still being prepared. Please try again in a minute.</span>
+    </p>
+  </div>
+  <div class="flex items-center justify-center gap-3 px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4">
+    <button class="icon-btn" id="v-prev" type="button" aria-label="Previous video"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <span id="v-pos" class="min-w-[5ch] text-center text-sm tabular-nums text-white/65"></span>
+    <button class="icon-btn" id="v-next" type="button" aria-label="Next video"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+</dialog>
+
+<script>
+  /* ====== SETTINGS: edit these ====== */
+  const SITE = {
+    name: "Skyup Digital Solutions LLP",  // footer
+    shortName: "Skyup Digital Solutions", // top-left
+    email: "contact@skyupdigitalsolutions.com", // shows email buttons
+    phone: "+918867867775", // shows a call button in the contact section
+    whatsapp: "",    // e.g. "919876543210" (country code, no +) – shows WhatsApp buttons
+    // Videos shown in the hero box, in order (exact titles). They play one after another.
+    heroVideos: ["Soda Juice Ad 1", "Skyup All Service", "SKYUP CRM dashboard"],
+    showreel: "",    // used only if none of heroVideos is found: part of a title, empty = first wide video
+  };
+
+  // Reel editing prices in rupees, per video. Edit numbers or features here.
+  const PRICING = {
+    currency: "₹",
+    lengths: [
+      { label: "Up to 30 sec", prices: { basic: 820,  standard: 1400, premium: 2000 } },
+      { label: "40–45 sec",    prices: { basic: 950,  standard: 1650, premium: 2350 } },
+      { label: "60–70 sec",    prices: { basic: 1200, standard: 2000, premium: 3200 } },
+    ],
+    plans: [
+      { id: "basic", name: "Basic", tagline: "Essential editing",
+        features: ["Basic trimming and clean cuts", "Background music", "Simple text overlays", "Basic transitions and sequencing"] },
+      { id: "standard", name: "Standard", tagline: "Professional editing", includes: "Everything in Basic, plus", featured: true,
+        features: ["Professional transitions", "Colour correction", "Captions and subtitles", "Animated text and titles", "Brand-matched editing elements"] },
+      { id: "premium", name: "Premium", tagline: "Advanced editing", includes: "Everything in Standard, plus",
+        features: ["Advanced colour grading", "Custom motion graphics", "Animated text and graphics", "Professional sound design and effects", "Additional revision rounds as per package"] },
+    ],
+  };
+
+  // Badge shown on each video image: "Basic", "Standard", "Premium" or "Animation".
+  // 1) TIER_BY_TITLE wins: "Folder: Title" for one video, or just "Title" for every video with that name,
+  // 2) words in the title, 3) the video's folder.
+  const TIER_BY_TITLE = {
+    // Podcast
+    "Prodcast Video edit": "Premium",
+    // Cinematic
+    "Nature Edits": "Standard",
+    "lv 0 20260519161547": "Basic", // the cat video
+    // Education
+    "Education Industry 1": "Premium",
+    // AI
+    "kapper": "Standard",
+    "Kapper Day 7": "Standard",
+    "kapper day 11 vid": "Standard",
+    "Raju Was Our CRM 1": "Standard",
+    "Social Media vid 1": "Standard",
+    "AI: Janani Garments": "Standard",
+    "Website Development": "Premium",
+    "Happy Dasara": "Premium",
+    // Ads
+    "Website Ad 1": "Premium",
+  };
+  // Videos shown first (in All and in every tab they belong to). Easiest: add the tag
+  // "featured" to a video in Cloudinary and run `npm run update`. You can also list
+  // titles or file names here; listed videos come first, in this order.
+  const FEATURED = [
+    // "Miomnia vid 2",
+  ];
+
+  // Filter tabs. These tabs list every video with that badge (from any folder):
+  const TIER_TABS = ["Basic", "Standard", "Premium"];
+  // Tab order after "All": first the tier tabs, then the other folders A-Z, then these at the end.
+  const TABS_LAST = ["AI"];
+
+  // Show video names under the cards in Our work (false = only the category line).
+  const SHOW_CARD_TITLES = false;
+
+  // Videos that are not inside a category folder get this category (and filter tab).
+  const UNCATEGORISED = "Animation";
+  // Show a folder under a different name on the site (tab, card and viewer).
+  const CATEGORY_NAMES = {
+    Professional: "Premium",
+  };
+
+  const TIER_BY_CATEGORY = {
+    Animation: "Animation",
+    Basic: "Basic",
+    Standard: "Standard",
+    Professional: "Premium",
+    Premium: "Premium",
+    Cinematic: "Premium",
+    AI: "Premium",
+    Education: "Standard",
+    Podcast: "Standard",
+    Furniture: "Standard",
+    "": "Animation", // videos not in a category folder (ads, motion design)
+  };
+
+  const CLOUD_NAME = "dirndjtve"; // Cloudinary cloud name (videos.json overrides it)
+
+  // Must match WEB_RENDITION in sync/sync.js so Cloudinary serves the prepared copy
+  const VIDEO_TX  = "c_limit,q_auto,vc_auto,w_1280";
+  const THUMB_TX  = "c_limit,q_auto,so_auto,w_640";
+  const POSTER_TX = "c_limit,q_auto,so_auto,w_1280";
+
+  /* ====== code ====== */
+  const $ = (id) => document.getElementById(id);
+  const isLocal = ["localhost", "127.0.0.1", ""].includes(location.hostname);
+  const encodeId = (id) => id.split("/").map(encodeURIComponent).join("/");
+  const base = (cloud) => `https://res.cloudinary.com/${cloud}/video/upload`;
+  const ver  = (v) => (v ? `v${v}/` : "");
+  const fmtTime = (s) => {
+    if (!s) return "";
+    const m = Math.floor(s / 60), sec = Math.round(s % 60);
+    return `${m}:${String(sec).padStart(2, "0")}`;
+  };
+  const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+  const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  /* ---------- state ---------- */
+  let CLOUD = CLOUD_NAME;
+  let ALL = [];
+  let activeFilter = "";
+  let viewing = -1;
+  let setFilter = () => {};
+
+  const videoUrl = (v) => `${base(CLOUD)}/${VIDEO_TX}/${ver(v.version)}${encodeId(v.public_id)}.mp4`;
+  const imageUrl = (v, tx) => `${base(CLOUD)}/${tx}/${ver(v.version)}${encodeId(v.public_id)}.jpg`;
+  // a video shows in its folder's tab and, for Basic/Standard/Premium, in its badge's tab
+  const tabsOf = (v) => {
+    const ids = new Set();
+    if (v.category) ids.add(slug(v.category));
+    const tier = typeof tierOf === "function" ? tierOf(v) : null;
+    if (tier && TIER_TABS.includes(tier)) ids.add(slug(tier));
+    return [...ids];
+  };
+  const visibleList = () => ALL.filter((v) => !activeFilter || tabsOf(v).includes(activeFilter));
+
+  /* ---------- contact ---------- */
+  function contactLinks(message) {
+    const links = [];
+    if (SITE.whatsapp) links.push({ label: "Chat on WhatsApp", href: `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(message)}`, ext: true });
+    if (SITE.email) links.push({ label: "Email us", href: `mailto:${SITE.email}?subject=${encodeURIComponent("Video editing enquiry")}&body=${encodeURIComponent(message)}` });
+    if (SITE.phone) links.push({ label: "Call us", href: `tel:${SITE.phone}`, call: true });
+    return links;
+  }
+
+  function setupSite() {
+    $("brand").textContent = SITE.shortName || SITE.name;
+    $("footer-name").textContent = `© ${new Date().getFullYear()} ${SITE.name}. All rights reserved.`;
+
+    const actions = $("contact-actions");
+    const links = contactLinks("Hi, I'd like to get a video edited.");
+    links.forEach((l, i) => {
+      const a = el("a", `btn ${i === 0 ? "btn-light" : "btn-outline-light"}`, l.label);
+      a.href = l.href;
+      if (l.ext) { a.target = "_blank"; a.rel = "noopener"; }
+      actions.append(a);
+    });
+    if (!links.length && isLocal) {
+      actions.append(el("p", "m-0 max-w-[30ch] text-white/60", "Add your email or WhatsApp number in SITE (site/index.html) to show contact buttons here."));
+    }
+
+    const quote = $("quote");
+    const q = contactLinks("Hi, I'd like a quote for editing multiple videos.")[0];
+    if (q) { quote.href = q.href; if (q.ext) { quote.target = "_blank"; quote.rel = "noopener"; } quote.hidden = false; }
+  }
+
+  /* ---------- pricing ---------- */
+  function renderPricing() {
+    const money = (n) => `${PRICING.currency}${n.toLocaleString("en-IN")}`;
+    const sw = $("length-switch");
+    const plans = $("plans");
+    const priceEls = {};
+    const forEls = [];
+
+    PRICING.plans.forEach((p) => {
+      const card = el("article", `plan${p.featured ? " featured" : ""}`);
+      const head = el("div", "plan-head");
+      head.append(el("h3", "plan-name", p.name), el("p", "plan-tag", p.tagline));
+      const body = el("div", "plan-body");
+      const price = el("p", "plan-price");
+      const strong = el("strong");
+      price.append(strong, el("span", "", "per video"));
+      priceEls[p.id] = strong;
+      const forLen = el("p", "plan-for");
+      forEls.push(forLen);
+      const ul = el("ul");
+      p.features.forEach((f) => ul.append(el("li", "", f)));
+      body.append(price, forLen, el("p", "plan-includes", p.includes || "What you get"), ul);
+
+      const link = contactLinks(`Hi, I'm interested in the ${p.name} reel editing package.`)[0];
+      const cta = el("a", `btn ${p.featured ? "btn-primary" : "btn-ghost"} mt-auto`, `Choose ${p.name}`);
+      cta.href = link ? link.href : "#contact";
+      if (link?.ext) { cta.target = "_blank"; cta.rel = "noopener"; }
+      const spacer = el("div", "flex-1");
+      body.append(spacer, cta);
+
+      card.append(head, body);
+      plans.append(card);
+    });
+
+    const buttons = PRICING.lengths.map((len, i) => {
+      const b = el("button", "", len.label);
+      b.type = "button";
+      b.addEventListener("click", () => select(i, true));
+      sw.append(b);
+      return b;
+    });
+
+    function select(i, animate) {
+      buttons.forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
+      forEls.forEach((f) => { f.textContent = `For a reel of ${PRICING.lengths[i].label.toLowerCase()}`; });
+      PRICING.plans.forEach((p) => {
+        const s = priceEls[p.id];
+        s.textContent = money(PRICING.lengths[i].prices[p.id]);
+        if (animate && !reduceMotion()) { s.classList.remove("flash"); void s.offsetWidth; s.classList.add("flash"); }
+      });
+    }
+    select(0, false);
+    const lowest = Math.min(...PRICING.lengths.flatMap((l) => Object.values(l.prices)));
+    $("from-price").textContent = `Prices from ${money(lowest)}`;
+  }
+
+  /* ---------- hero background video ---------- */
+  const findVideo = (name) => {
+    const want = (name || "").trim().toLowerCase();
+    if (!want) return null;
+    return ALL.find((v) => (v.title || "").toLowerCase() === want) ||
+           ALL.find((v) => `${v.title} ${v.public_id}`.toLowerCase().includes(want)) || null;
+  };
+
+  function renderHeroReel() {
+    const picks = (SITE.heroVideos || []).map(findVideo).filter(Boolean);
+    if (!picks.length) return false;
+
+    const frame = $("showreel");
+    const video = $("showreel-video");
+    const count = $("reel-count");
+    const progress = $("reel-progress");
+    const saveData = navigator.connection && navigator.connection.saveData;
+    const autoplay = !reduceMotion() && !saveData;
+    const first = picks[0];
+    frame.style.aspectRatio = first.width && first.height ? `${first.width} / ${first.height}` : "16 / 9";
+    frame.style.maxWidth = "100%";
+    video.loop = picks.length === 1;
+
+    let current = 0;
+    function show(i, userChose) {
+      current = (i + picks.length) % picks.length;
+      const v = picks[current];
+      progress.style.transform = "scaleX(0)";
+      count.textContent = `${current + 1} / ${picks.length}`;
+      count.setAttribute("aria-label", `${labelOf(v)}, video ${current + 1} of ${picks.length}`);
+      frame.classList.remove("switching"); void frame.offsetWidth; frame.classList.add("switching");
+      video.poster = imageUrl(v, POSTER_TX);
+      if (autoplay || userChose) {
+        video.src = videoUrl(v);
+        video.play().catch(() => {});
+      } else {
+        video.removeAttribute("src"); video.load();
+      }
+    }
+
+    video.addEventListener("timeupdate", () => {
+      if (video.duration) progress.style.transform = `scaleX(${video.currentTime / video.duration})`;
+    });
+    video.addEventListener("ended", () => show(current + 1, false)); // next video when one finishes
+
+    if (picks.length > 1) {
+      $("reel-prev").addEventListener("click", () => show(current - 1, true));
+      $("reel-next").addEventListener("click", () => show(current + 1, true));
+      $("reel-prev").hidden = $("reel-next").hidden = count.hidden = false;
+      // swipe left/right on phones
+      let x0 = null;
+      frame.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+      frame.addEventListener("touchend", (e) => {
+        if (x0 == null) return;
+        const dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 40) show(current + (dx < 0 ? 1 : -1), true);
+        x0 = null;
+      });
+    }
+
+    // pause while the hero is scrolled out of view, to save battery
+    if (autoplay && "IntersectionObserver" in window) {
+      new IntersectionObserver(([e]) => {
+        if ($("viewer").open || !video.getAttribute("src")) return;
+        e.isIntersecting ? video.play().catch(() => {}) : video.pause();
+      }, { threshold: 0.15 }).observe(frame);
+    }
+
+    $("showreel-sound").addEventListener("click", () => openViewer(picks[current], true));
+    show(0, false);
+    $("showreel-wrap").hidden = false;
+    return true;
+  }
+
+  /* ---------- showreel ---------- */
+  function renderShowreel() {
+    const want = SITE.showreel.trim().toLowerCase();
+    const pick =
+      (want && ALL.find((v) => `${v.title} ${v.public_id}`.toLowerCase().includes(want))) ||
+      ALL.find((v) => v.width && v.height && v.width > v.height) ||
+      ALL[0];
+    if (!pick) return;
+
+    const frame = $("showreel");
+    const vertical = pick.width && pick.height && pick.height > pick.width;
+    frame.style.aspectRatio = pick.width && pick.height ? `${pick.width} / ${pick.height}` : "16 / 9";
+    frame.style.maxWidth = vertical ? "340px" : "100%";
+
+    const video = $("showreel-video");
+    video.poster = imageUrl(pick, POSTER_TX);
+    if (!reduceMotion()) video.src = videoUrl(pick);
+    else video.removeAttribute("autoplay");
+    $("showreel-sound").addEventListener("click", () => openViewer(pick, true));
+    $("showreel-wrap").hidden = false;
+  }
+
+  /* ---------- featured videos first ---------- */
+  function featuredFirst(videos) {
+    const pick = FEATURED.map((f) => String(f).trim().toLowerCase()).filter(Boolean);
+    const rankOf = (v) => {
+      const title = (v.title || "").toLowerCase();
+      const file = (v.public_id || "").toLowerCase();
+      const i = pick.findIndex((f) => f === title || file.includes(f.replace(/\s+/g, "_")) || file.includes(f));
+      if (i >= 0) return i;
+      if ((v.tags || []).map((x) => String(x).toLowerCase()).includes("featured")) return pick.length;
+      return Infinity;
+    };
+    return videos
+      .map((v, i) => ({ v, i, r: rankOf(v) }))
+      .sort((a, b) => a.r - b.r || a.i - b.i)   // featured first, everything else keeps its order
+      .map((x) => x.v);
+  }
+
+  /* ---------- display names ---------- */
+  // Raw file names such as "lv 0 20260403114429" or "instagram 1785160901497 720p"
+  // are hidden; the card then shows only its category. Set a name here to override.
+  const TITLE_OVERRIDES = {
+    // "lv 0 20260403114429": "Temple reel",
+  };
+  function nameOf(v) {
+    const raw = (v.title || "").trim();
+    if (TITLE_OVERRIDES[raw] != null) return TITLE_OVERRIDES[raw];
+    let t = raw
+      .replace(/\bcompressed(\s+under)?(\s+\d+\s*mb)?\b/gi, " ") // "compressed under 100MB"
+      .replace(/\b(\d{3,4}p|4k|hd)\b/gi, " ")                  // 720p, 1080p, 4k…
+      .replace(/\b\d{6,}\b/g, " ")                              // long number runs from cameras/apps
+      .replace(/\bprof+es+ional\b/gi, "Premium")               // "Proffesional" -> "Premium"
+      .replace(/\s{2,}/g, " ").trim();
+    const words = t.split(" ").filter(Boolean);
+    const letters = (t.match(/[a-z]/gi) || []).length;
+    const camera = /^(lv|vid|video|img|instagram|insta|reel|reels|clip|mov|pxl|vid_?\d*)(\s+\d+)*$/i.test(t);
+    if (!t || camera || letters < 3) return "";
+    if (words.length > 6) t = words.slice(0, 3).join(" ");   // long hashtag lists: keep the first words
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  }
+  // used where a name is required (viewer, screen readers)
+  const labelOf = (v) => nameOf(v) || (v.category ? `${v.category} edit` : "Showreel");
+
+  /* ---------- tier badges ---------- */
+  const TIER_ICONS = {
+    Basic: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/></svg>',
+    Standard: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l8.5 8.5-8.5 8.5L3.5 12z"/></svg>',
+    Premium: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17.5h16l-1.4-9.2-4.1 3.6L12 5.5l-2.5 6.4-4.1-3.6z"/></svg>',
+    Animation: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9zM18.5 15l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg>',
+  };
+  function tierOf(v) {
+    const pinned = TIER_BY_TITLE[`${v.folder || v.category || ""}: ${v.title}`] ||
+                   TIER_BY_TITLE[`${v.category || ""}: ${v.title}`] || TIER_BY_TITLE[v.title];
+    if (pinned) return pinned;
+    const tagged = (v.tags || []).map((x) => String(x).toLowerCase());
+    for (const tier of ["Basic", "Standard", "Premium", "Animation"]) {
+      if (tagged.includes(tier.toLowerCase())) return tier;  // Cloudinary tag "basic", "premium"...
+    }
+    const t = `${v.title} ${v.public_id}`.toLowerCase();
+    if (/animat|motion/.test(t)) return "Animation";
+    if (/premium|prof+es+ional/.test(t)) return "Premium";
+    if (/standard/.test(t)) return "Standard";
+    if (/basic/.test(t)) return "Basic";
+    return TIER_BY_CATEGORY[v.category || ""] || null;
+  }
+  function tierBadge(tier) {
+    const b = el("span", `tier tier-${tier.toLowerCase()}`);
+    b.innerHTML = TIER_ICONS[tier] || "";
+    b.append(el("span", "tier-label", tier));
+    return b;
+  }
+
+  /* ---------- work grid ---------- */
+  function renderGrid() {
+    const reel = $("reel");
+    reel.replaceChildren();
+    ALL.forEach((v) => {
+      const btn = el("button", "card");
+      btn.type = "button";
+      btn.setAttribute("aria-label", `Play ${labelOf(v)}`);
+      // every card has the same reel shape; wide and square videos sit whole in the middle
+      const ratio = v.width && v.height ? v.width / v.height : 16 / 9;
+      const fit = ratio > 0.8 ? (ratio > 1.15 ? "wide" : "square") : "tall";
+      const thumb = el("div", `thumb thumb-${fit}`);
+      const img = el("img", "thumb-main");
+      img.src = imageUrl(v, THUMB_TX);
+      img.alt = "";
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.onerror = () => img.remove();
+      const play = el("span", "play");
+      play.innerHTML = PLAY_ICON;
+      if (fit !== "tall") {
+        const bg = el("img", "thumb-bg");
+        bg.src = img.src;
+        bg.alt = "";
+        bg.loading = "lazy";
+        bg.setAttribute("aria-hidden", "true");
+        bg.onerror = () => bg.remove();
+        thumb.append(bg);
+      }
+      thumb.append(img, play);
+      if (v.duration) thumb.append(el("span", "timecode", fmtTime(v.duration)));
+      const tier = tierOf(v);
+      if (tier) {
+        thumb.append(tierBadge(tier));
+        btn.setAttribute("aria-label", `Play ${labelOf(v)}, ${tier} edit`);
+      }
+      btn.append(thumb);
+      const text = el("span", "card-text");
+      const name = SHOW_CARD_TITLES ? nameOf(v) : "";
+      if (name) text.append(el("span", "card-title", name));
+      // skip the category line when it only repeats the badge (e.g. "Premium" twice)
+      if (v.category && v.category !== tier) text.append(el("span", "card-cat", v.category));
+      if (text.childElementCount) btn.append(text);
+      btn.addEventListener("click", () => openViewer(v));
+      const li = el("li");
+      li.dataset.category = v.category ? slug(v.category) : "";
+      li.dataset.tabs = tabsOf(v).join(" ");
+      li.append(btn);
+      reel.append(li);
+    });
+  }
+
+  function renderTabs(categories) {
+    const wrap = $("tabs");
+    wrap.replaceChildren();
+    const labels = [...new Set([...categories, ...TIER_TABS])];
+    const rank = (label) => {
+      const t = TIER_TABS.indexOf(label);
+      if (t >= 0) return [0, t, ""];
+      const l = TABS_LAST.indexOf(label);
+      if (l >= 0) return [2, l, ""];
+      return [1, 0, label.toLowerCase()];
+    };
+    const used = labels
+      .sort((a, b) => {
+        const [ga, ia, na] = rank(a), [gb, ib, nb] = rank(b);
+        return ga - gb || ia - ib || na.localeCompare(nb);
+      })
+      .map((label) => ({ id: slug(label), label, count: ALL.filter((v) => tabsOf(v).includes(slug(label))).length }))
+      .filter((c) => c.count > 0);
+    const options = [...used, { id: "", label: "All", count: ALL.length }]; // "All" sits at the end
+    const buttons = options.map((c) => {
+      const b = el("button", "tab", c.label);
+      b.type = "button";
+      b.append(el("span", "n", String(c.count)));
+      b.addEventListener("click", () => apply(c.id, true));
+      return b;
+    });
+    wrap.append(...buttons);
+    wrap.hidden = used.length === 0;
+
+    function apply(id, fromClick) {
+      activeFilter = id;
+      buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(options[i].id === id)));
+      document.querySelectorAll("#reel li").forEach((li) => { li.hidden = id !== "" && !li.dataset.tabs.split(" ").includes(id); });
+      const n = visibleList().length;
+      const label = options.find((o) => o.id === id)?.label;
+      $("work-count").textContent = id ? `${plural(n, "video")} in ${label}` : plural(n, "video");
+      const active = buttons[options.findIndex((o) => o.id === id)];
+      // keep the selected tab visible when the tab row scrolls sideways (phones)
+      if (active && (fromClick || id) && (active.offsetLeft < wrap.scrollLeft || active.offsetLeft + active.offsetWidth > wrap.scrollLeft + wrap.clientWidth)) {
+        wrap.scrollLeft = Math.max(0, active.offsetLeft - 20);
+      }
+      if (fromClick) history.replaceState(null, "", id ? `#${id}` : location.pathname + location.search);
+    }
+    setFilter = (id) => { apply(id, false); history.replaceState(null, "", id ? `#${id}` : "#work"); };
+
+    const fromHash = () => {
+      let id = decodeURIComponent(location.hash.slice(1));
+      const renamed = Object.entries(CATEGORY_NAMES).find(([from]) => slug(from) === id);
+      if (renamed) id = slug(renamed[1]);
+      if (options.some((c) => c.id && c.id === id)) {
+        apply(id, false);
+        $("work").scrollIntoView();
+      } else if (!id || !document.getElementById(id)) apply("", false); // #pricing etc. keep the filter
+    };
+    fromHash();
+    if (!activeFilter) apply("", false);
+    window.addEventListener("hashchange", fromHash);
+  }
+
+  /* ---------- viewer ---------- */
+  const viewer = $("viewer");
+  const player = $("player");
+  let viewList = [];
+
+  function sizePlayer(v) {
+    const ratio = v.width && v.height ? v.width / v.height : 16 / 9;
+    player.style.aspectRatio = `${ratio}`;
+    player.style.width = `min(100%, calc((100dvh - 200px) * ${ratio}))`;
+  }
+
+  function showAt(i) {
+    if (!viewList.length) return;
+    viewing = (i + viewList.length) % viewList.length;
+    const v = viewList[viewing];
+    $("player-msg").hidden = true;
+    sizePlayer(v);
+    player.poster = imageUrl(v, POSTER_TX);
+    player.src = videoUrl(v);
+    player.play().catch(() => {});
+    $("v-title").textContent = labelOf(v);
+    const tier = tierOf(v);
+    $("v-meta").textContent = [v.category, tier && tier !== v.category && `${tier} edit`, fmtTime(v.duration)].filter(Boolean).join(", ");
+    $("v-pos").textContent = `${viewing + 1} / ${viewList.length}`;
+    $("v-prev").disabled = $("v-next").disabled = viewList.length < 2;
+  }
+
+  function openViewer(v, fromShowreel) {
+    viewList = fromShowreel ? ALL : visibleList();
+    const i = viewList.indexOf(v);
+    $("showreel-video").pause();
+    if (!viewer.open) viewer.showModal();
+    document.documentElement.style.overflow = "hidden";
+    showAt(i < 0 ? 0 : i);
+  }
+
+  function closeViewer() {
+    player.pause();
+    player.removeAttribute("src");
+    player.load();
+    if (viewer.open) viewer.close();
+  }
+
+  viewer.addEventListener("close", () => {
+    document.documentElement.style.overflow = "";
+    player.pause();
+    if (!reduceMotion()) {
+      $("showreel-video").play().catch(() => {});
+    }
+  });
+  $("v-close").addEventListener("click", closeViewer);
+  $("v-prev").addEventListener("click", () => showAt(viewing - 1));
+  $("v-next").addEventListener("click", () => showAt(viewing + 1));
+  viewer.addEventListener("click", (e) => { if (e.target === viewer) closeViewer(); });
+  viewer.addEventListener("keydown", (e) => {
+    if (e.target === player && (e.key === "ArrowLeft" || e.key === "ArrowRight")) return;
+    if (e.key === "ArrowLeft") showAt(viewing - 1);
+    if (e.key === "ArrowRight") showAt(viewing + 1);
+  });
+  player.addEventListener("error", () => { if (player.getAttribute("src")) $("player-msg").hidden = false; });
+
+  /* ---------- start ---------- */
+  async function loadVideos() {
+    const res = await fetch("videos.json", { cache: "no-store" });
+    if (!res.ok) throw new Error(`videos.json ${res.status}`);
+    const data = await res.json();
+    const videos = (data.videos || []).filter((v) => v && v.public_id);
+    const categories = data.categories?.length ? data.categories : [...new Set(videos.map((v) => v.category).filter(Boolean))];
+    return { cloud: data.cloud_name || CLOUD_NAME, videos, categories };
+  }
+
+  function showNotice(title, body) {
+    $("notice-title").textContent = title;
+    $("notice-body").innerHTML = body;
+    $("notice").hidden = false;
+  }
+
+  (async () => {
+    setupSite();
+    renderPricing();
+    let data = null;
+    try { data = await loadVideos(); } catch (err) { console.warn(err); }
+
+    if (data && data.videos.length) {
+      const rename = (c) => CATEGORY_NAMES[c] || c;
+      data.videos.forEach((v) => { if (v.category) { v.folder = v.category; v.category = rename(v.category); } });
+      data.categories = [...new Set(data.categories.map(rename))].sort((a, b) => a.localeCompare(b));
+      if (UNCATEGORISED) {
+        data.videos.forEach((v) => { if (!v.category) v.category = UNCATEGORISED; });
+        if (data.videos.some((v) => v.category === UNCATEGORISED) && !data.categories.includes(UNCATEGORISED)) {
+          data.categories = [...data.categories, UNCATEGORISED].sort((a, b) => a.localeCompare(b));
+        }
+      }
+      CLOUD = data.cloud;
+      ALL = featuredFirst(data.videos);
+      if (!renderHeroReel()) renderShowreel();
+      renderGrid();
+      renderTabs(data.categories);
+      // the page just grew: re-jump to #pricing / #contact links
+      const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (t && t.tagName === "SECTION") t.scrollIntoView();
+      return;
+    }
+
+    if (isLocal) {
+      showNotice("No videos yet",
+        location.protocol === "file:"
+          ? "This page was opened as a file. Run <code>npm run dev</code> and open the address it shows."
+          : "Upload videos into the <code>portfolio</code> folder in Cloudinary (subfolders become categories), then run <code>npm run update</code> and reload this page.");
+    } else {
+      showNotice("New work coming soon", "Check back shortly to see our latest videos.");
+    }
+  })();
+</script>
+<script>
+  /* =====================================================================
+     Animations and hover video previews.
+     Kept separate from the main script above; it only reads ALL, videoUrl
+     and imageUrl from it and never changes the page's data or behaviour.
+     ===================================================================== */
+  (() => {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const canHover = matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const saveData = navigator.connection && navigator.connection.saveData;
+    document.documentElement.classList.add("js-anim");
+
+    /* ---------- scroll reveal ---------- */
+    const io = !reduce && "IntersectionObserver" in window
+      ? new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" })
+      : null;
+
+    function reveal(el, delay = 0) {
+      if (!io || el.classList.contains("reveal")) return;
+      el.classList.add("reveal");
+      el.style.setProperty("--rd", `${delay}ms`);
+      io.observe(el);
+    }
+
+    // static content
+    document.querySelectorAll("main section:not(:first-child) h2, main section:not(:first-child) h2 + p").forEach((el, i) => reveal(el, el.tagName === "P" ? 90 : 0));
+    document.querySelectorAll("#work-count, #tabs, #length-switch, #plans .plan, #pricing .glass, #contact-actions").forEach((el) => {
+      const i = el.classList.contains("plan") ? [...el.parentNode.children].indexOf(el) : 0;
+      reveal(el, i * 110);
+    });
+
+    // content that arrives once videos.json loads
+    const watch = (id, stagger, perRow) => {
+      const box = document.getElementById(id);
+      if (!box) return;
+      const apply = () => [...box.children].forEach((el, i) => reveal(el, (i % perRow) * stagger));
+      apply();
+      new MutationObserver(apply).observe(box, { childList: true });
+    };
+    watch("reel", 70, 4);
+
+    /* ---------- re-animate cards after a filter change ---------- */
+    function popVisible() {
+      if (reduce) return;
+      let n = 0;
+      document.querySelectorAll("#reel li").forEach((li) => {
+        if (li.hidden) return;
+        li.classList.add("in");
+        li.classList.remove("pop");
+        void li.offsetWidth;
+        li.style.setProperty("--pd", `${Math.min(n++, 12) * 40}ms`);
+        li.classList.add("pop");
+      });
+    }
+    document.getElementById("tabs").addEventListener("click", (e) => { if (e.target.closest(".tab")) requestAnimationFrame(popVisible); });
+    window.addEventListener("hashchange", () => requestAnimationFrame(popVisible));
+    document.addEventListener("animationend", (e) => { if (e.target.classList?.contains("pop")) e.target.classList.remove("pop"); });
+
+    /* ---------- hover to play ---------- */
+    if (!canHover || reduce || saveData) return;
+
+    let active = null; // { thumb, video, timer }
+
+    function stopPreview() {
+      if (!active) return;
+      const { thumb, video, timer } = active;
+      clearTimeout(timer);
+      thumb.classList.remove("is-loading", "is-playing");
+      if (video) {
+        video.pause();
+        // free the connection once the fade-out has finished
+        setTimeout(() => { if (!thumb.classList.contains("is-playing")) { video.removeAttribute("src"); video.load(); } }, 450);
+      }
+      active = null;
+    }
+
+    function startPreview(thumb, v) {
+      if (!v) return;
+      if (active && active.thumb === thumb) return;
+      stopPreview();
+      const state = { thumb, video: null, timer: 0 };
+      active = state;
+      // a short delay so sweeping the mouse across the grid doesn't start every video
+      state.timer = setTimeout(() => {
+        let video = thumb.querySelector("video.preview");
+        if (!video) {
+          video = document.createElement("video");
+          video.className = "preview";
+          video.muted = true;
+          video.defaultMuted = true;
+          video.loop = true;
+          video.playsInline = true;
+          video.setAttribute("playsinline", "");
+          video.setAttribute("aria-hidden", "true");
+          video.preload = "auto";
+          const bar = document.createElement("span");
+          bar.className = "preview-bar";
+          video.addEventListener("timeupdate", () => {
+            if (video.duration) bar.style.transform = `scaleX(${video.currentTime / video.duration})`;
+          });
+          video.addEventListener("playing", () => { if (active && active.video === video) { thumb.classList.remove("is-loading"); thumb.classList.add("is-playing"); } });
+          video.addEventListener("error", () => { if (active && active.video === video) stopPreview(); });
+          const img = thumb.querySelector("img");
+          img ? img.after(video) : thumb.prepend(video);
+          thumb.append(bar);
+        }
+        state.video = video;
+        thumb.classList.add("is-loading");
+        video.src = videoUrl(v);
+        video.currentTime = 0;
+        video.play().catch(() => {});
+      }, 160);
+    }
+
+    // which video belongs to a card
+    const videoForCard = (card) => {
+      const li = card.closest("li");
+      const i = [...document.querySelectorAll("#reel li")].indexOf(li);
+      return typeof ALL !== "undefined" ? ALL[i] : null;
+    };
+
+    function bind(containerId, selector, thumbOf, videoOf) {
+      const box = document.getElementById(containerId);
+      if (!box) return;
+      box.addEventListener("pointerover", (e) => {
+        if (e.pointerType !== "mouse") return;
+        const item = e.target.closest(selector);
+        if (!item || item.contains(e.relatedTarget)) return;
+        startPreview(thumbOf(item), videoOf(item));
+      });
+      box.addEventListener("pointerout", (e) => {
+        const item = e.target.closest(selector);
+        if (!item || item.contains(e.relatedTarget)) return;
+        if (active && active.thumb === thumbOf(item)) stopPreview();
+      });
+    }
+    bind("reel", ".card", (c) => c.querySelector(".thumb"), videoForCard);
+
+    // stop previews when the full viewer opens, the tab is hidden or the page scrolls a card away
+    document.getElementById("viewer").addEventListener("toggle", stopPreview);
+    document.addEventListener("click", (e) => { if (e.target.closest(".card")) stopPreview(); }, true);
+    document.addEventListener("visibilitychange", () => { if (document.hidden) stopPreview(); });
+  })();
+</script>
+</body>
+</html>

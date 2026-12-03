@@ -1,0 +1,18 @@
+{
+  "name": "portfolio-drive-cloudinary",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Video portfolio website served from Cloudinary",
+  "scripts": {
+    "postinstall": "npm --prefix sync install && npm run build",
+    "build": "tailwindcss -i ./src/input.css -o ./site/styles.css --minify",
+    "dev": "concurrently -k -n css,site -c magenta,cyan \"tailwindcss -i ./src/input.css -o ./site/styles.css --watch=always\" \"serve site -l 3000\"",
+    "sync": "npm --prefix sync run update",
+    "update": "npm --prefix sync run update"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "serve": "^14.2.4",
+    "tailwindcss": "3.4.17"
+  }
+}
