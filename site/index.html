@@ -325,6 +325,9 @@
     ],
   };
 
+  // Tab selected when the page opens (use "All" to show everything).
+  const DEFAULT_TAB = "Basic";
+
   // Filter tabs. These tabs list every video with that badge (from any folder):
   const TIER_TABS = ["Basic", "Standard", "Premium"];
   // Tab order after "All": first the tier tabs, then the other folders A-Z, then these at the end.
@@ -767,6 +770,8 @@
     }
     setFilter = (id) => { apply(id, false); history.replaceState(null, "", id ? `#${id}` : "#work"); };
 
+    // the default tab, if it exists; otherwise "All"
+    const startId = options.some((c) => c.id === slug(DEFAULT_TAB)) ? slug(DEFAULT_TAB) : "";
     const fromHash = () => {
       let id = decodeURIComponent(location.hash.slice(1));
       const renamed = Object.entries(CATEGORY_NAMES).find(([from]) => slug(from) === id);
@@ -774,10 +779,10 @@
       if (options.some((c) => c.id && c.id === id)) {
         apply(id, false);
         $("work").scrollIntoView();
-      } else if (!id || !document.getElementById(id)) apply("", false); // #pricing etc. keep the filter
+      } else if (!id || !document.getElementById(id)) apply(startId, false); // #pricing etc. keep the filter
     };
     fromHash();
-    if (!activeFilter) apply("", false);
+    if (!buttons.some((x) => x.getAttribute("aria-pressed") === "true")) apply(startId, false); // opening the page: default tab
     window.addEventListener("hashchange", fromHash);
   }
 
