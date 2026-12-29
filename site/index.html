@@ -103,21 +103,32 @@
     <div class="mx-auto max-w-page px-5 py-16 sm:px-8 sm:py-20">
       <div class="flex flex-wrap items-end justify-between gap-6">
         <div class="max-w-[46ch]">
-          <h2 id="pricing-title" class="m-0 text-[clamp(1.9rem,4vw,2.9rem)] font-black leading-[1.05] tracking-[-0.03em] text-ink">Reel editing prices</h2>
-          <p class="mb-0 mt-3 text-lg text-muted">Every price is per video. Choose your reel length to see what each package costs.</p>
+          <h2 id="pricing-title" class="m-0 text-[clamp(1.9rem,4vw,2.9rem)] font-black leading-[1.05] tracking-[-0.03em] text-ink">Video editing prices</h2>
+          <p class="mb-0 mt-3 text-lg text-muted">Every price is per finished video, inclusive of 18% GST. Choose the finished length to see what each package costs.</p>
         </div>
-        <div class="length-switch" id="length-switch" role="group" aria-label="Reel length"></div>
+        <div id="length-switch" role="group" aria-label="Finished video length"></div>
       </div>
 
       <div id="plans" class="mt-8 grid gap-5 md:grid-cols-3" aria-live="polite"></div>
 
-      <div class="mt-5">
+      <div class="mt-5 grid gap-5 md:grid-cols-2">
         <div class="glass rounded-2xl px-6 py-5">
           <h3 class="m-0 text-lg font-bold">Good to know</h3>
           <ul class="mb-0 mt-3 grid list-disc gap-2 pl-5 text-muted marker:text-brand">
-            <li>All prices are for a single video.</li>
-            <li>Choose from three packages: Basic, Standard and Premium.</li>
-            <li>We agree the brief, scope of work and delivery timeline with you before we start.</li>
+            <li>All prices include 18% GST.</li>
+            <li>Up to 20 minutes, choose the first row that covers your finished length.</li>
+            <li>Beyond 20 minutes, extra minutes are added to the 20-minute base price.</li>
+            <li>Scriptwriting is quoted separately.</li>
+            <li>We agree the brief, scope of work and delivery timeline before we start.</li>
+          </ul>
+        </div>
+        <div class="glass rounded-2xl px-6 py-5">
+          <h3 class="m-0 text-lg font-bold">Raw footage allowance</h3>
+          <ul class="mb-0 mt-3 grid list-disc gap-2 pl-5 text-muted marker:text-brand">
+            <li>At 20 min finished length: 60 clips and 60 min of footage included.</li>
+            <li>Each extra finished minute adds 2 clips and 3 min of footage.</li>
+            <li>Excess footage: ₹100 per 5 extra clips or per 5 extra minutes (only the higher charge applies).</li>
+            <li>For shorter edits, check the order for clip and footage limits.</li>
           </ul>
         </div>
       </div>
@@ -251,14 +262,26 @@
     showreel: "",    // used only if none of heroVideos is found: part of a title, empty = first wide video
   };
 
-  // Reel editing prices in rupees, per video. Edit numbers or features here.
+  // Video editing prices in rupees, per finished video. All prices include 18% GST.
+  // Up to 20 min: pick the first row that covers the finished length.
+  // Beyond 20 min: 20-min price + extra-minute rate × extra minutes.
   const PRICING = {
     currency: "₹",
     lengths: [
-      { label: "Up to 30 sec", prices: { basic: 820,  standard: 1400, premium: 2000 } },
-      { label: "40–45 sec",    prices: { basic: 950,  standard: 1650, premium: 2350 } },
-      { label: "60–70 sec",    prices: { basic: 1200, standard: 2000, premium: 3200 } },
+      { label: "30 sec",   prices: { basic: 600,    standard: 1000,   premium: 1500   } },
+      { label: "1 min",    prices: { basic: 900,    standard: 1500,   premium: 2250   } },
+      { label: "5 min",    prices: { basic: 2400,   standard: 4000,   premium: 6000   } },
+      { label: "10 min",   prices: { basic: 4200,   standard: 7000,   premium: 10500  } },
+      { label: "20 min",   prices: { basic: 7200,   standard: 12000,  premium: 18000  } },
+      { label: "25 min",   prices: { basic: 8400,   standard: 14000,  premium: 21000  } },
+      { label: "30 min",   prices: { basic: 9600,   standard: 16000,  premium: 24000  } },
+      { label: "40 min",   prices: { basic: 12000,  standard: 20000,  premium: 30000  } },
+      { label: "45 min",   prices: { basic: 13200,  standard: 22000,  premium: 33000  } },
+      { label: "60 min",   prices: { basic: 16800,  standard: 28000,  premium: 42000  } },
+      { label: "90 min",   prices: { basic: 24000,  standard: 40000,  premium: 60000  } },
+      { label: "120 min",  prices: { basic: 31200,  standard: 52000,  premium: 78000  } },
     ],
+    extraPerMin: { basic: 240, standard: 400, premium: 600 },
     plans: [
       { id: "basic", name: "Basic", tagline: "Essential editing",
         features: ["Basic trimming and clean cuts", "Background music", "Simple text overlays", "Basic transitions and sequencing"] },
@@ -441,6 +464,7 @@
     const sw = $("length-switch");
     const plans = $("plans");
     const priceEls = {};
+    const extraEls = {};
     const forEls = [];
 
     PRICING.plans.forEach((p) => {
@@ -454,29 +478,43 @@
       priceEls[p.id] = strong;
       const forLen = el("p", "plan-for");
       forEls.push(forLen);
+      const extra = el("p", "plan-for");
+      extra.style.marginTop = "2px";
+      extraEls[p.id] = extra;
       const ul = el("ul");
       p.features.forEach((f) => ul.append(el("li", "", f)));
-      body.append(price, forLen, el("p", "plan-includes", p.includes || "What you get"), ul);
+      body.append(price, forLen, extra, el("p", "plan-includes", p.includes || "What you get"), ul);
 
       card.append(head, body);
       plans.append(card);
     });
 
-    const buttons = PRICING.lengths.map((len, i) => {
-      const b = el("button", "", len.label);
-      b.type = "button";
-      b.addEventListener("click", () => select(i, true));
-      sw.append(b);
-      return b;
+    // Use a styled <select> for many length options
+    const sel = document.createElement("select");
+    sel.className = "length-select";
+    sel.setAttribute("aria-label", "Finished video length");
+    PRICING.lengths.forEach((len, i) => {
+      const opt = document.createElement("option");
+      opt.value = i;
+      opt.textContent = len.label;
+      sel.append(opt);
     });
+    sel.addEventListener("change", () => select(Number(sel.value), true));
+    sw.append(sel);
 
     function select(i, animate) {
-      buttons.forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
-      forEls.forEach((f) => { f.textContent = `For a reel of ${PRICING.lengths[i].label.toLowerCase()}`; });
+      sel.value = i;
+      const len = PRICING.lengths[i];
+      forEls.forEach((f) => { f.textContent = `For a ${len.label} finished video`; });
       PRICING.plans.forEach((p) => {
         const s = priceEls[p.id];
-        s.textContent = money(PRICING.lengths[i].prices[p.id]);
+        s.textContent = money(len.prices[p.id]);
         if (animate && !reduceMotion()) { s.classList.remove("flash"); void s.offsetWidth; s.classList.add("flash"); }
+        // Show extra-minute rate for lengths > 20 min
+        const ex = extraEls[p.id];
+        if (PRICING.extraPerMin) {
+          ex.textContent = `Extra minute beyond 20 min: ${money(PRICING.extraPerMin[p.id])}`;
+        }
       });
     }
     select(0, false);
