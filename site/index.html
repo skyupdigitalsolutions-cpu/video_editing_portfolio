@@ -13,6 +13,10 @@
 <link rel="stylesheet" href="styles.css">
 <style>
 /* Pricing section — inlined to avoid Worker cache serving old CSS */
+/* Kill the old checkmark pseudo-element from cached styles.css */
+.plan li:before,.plan li::before{content:none!important;display:none!important}
+/* Fix plan li grid for feat-ico only */
+.plan li{display:grid!important;grid-template-columns:26px 1fr!important;gap:10px;align-items:center;line-height:1.4}
 .pricing-section{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--bg-2) 0%,#080c1a 50%,var(--bg) 100%);border-top:1px solid var(--edge)}
 .pricing-section::before,.pricing-section::after{content:"";position:absolute;border-radius:50%;pointer-events:none;filter:blur(80px);opacity:.4}
 .pricing-section::before{width:600px;height:600px;top:-200px;left:-100px;background:radial-gradient(circle,rgba(2,55,200,.35),transparent 70%);animation:blob-float 12s ease-in-out infinite alternate}
